@@ -28,7 +28,7 @@ This project is a stateless authentication system built on Laravel using the `ty
 ### Prerequisites
 *   PHP >= 8.3
 *   Composer >= 2.x
-*   SQLite enabled in PHP (`php-sqlite3`)
+*   MySQL server running (recommended) or SQLite enabled in PHP
 
 ### Setup Steps
 1.  **Clone / Unzip the project** into your directory.
@@ -37,9 +37,20 @@ This project is a stateless authentication system built on Laravel using the `ty
     composer install
     ```
 3.  **Configure environment file:**
-    Duplicate `.env.example` as `.env` (the SQLite database configuration is active by default):
-    ```bash
-    cp .env.example .env
+    Duplicate `.env.example` as `.env` and configure your database settings.
+    For MySQL:
+    ```ini
+    DB_CONNECTION=mysql
+    DB_HOST=127.0.0.1
+    DB_PORT=3306
+    DB_DATABASE=authentication
+    DB_USERNAME=root
+    DB_PASSWORD=your_mysql_password
+    ```
+    For SQLite (Alternative):
+    ```ini
+    DB_CONNECTION=sqlite
+    # Delete or comment out other DB_* configuration lines
     ```
 4.  **Generate application key:**
     ```bash
@@ -50,7 +61,7 @@ This project is a stateless authentication system built on Laravel using the `ty
     php artisan jwt:secret
     ```
 6.  **Run Migrations:**
-    This will create the sqlite database file and set up the tables (`users`, `refresh_tokens`, etc.):
+    Ensure your database is created/running, then run:
     ```bash
     php artisan migrate
     ```
